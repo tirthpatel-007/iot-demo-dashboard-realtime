@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Dashboard - Professional Visualization</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Professional Chart Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Industrial UI Components -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+
+<body>
+    <!-- Your existing dashboard content -->
+    <div class="dashboard">
+        <div class="header">
+            <h1>🏭 Industrial IoT Dashboard - Professional Edition</h1>
+            <div class="performance-stats">
+                <div class="stat-item">
+                    <div id="latencyValue" class="stat-value">--</div>
+                    <div class="stat-label">Latency (ms)</div>
+                </div>
+                <div class="stat-item">
+                    <div id="updateCount" class="stat-value">0</div>
+                    <div class="stat-label">Updates</div>
+                </div>
+                <div class="stat-item">
+                    <div id="connectionTime" class="stat-value">--</div>
+                    <div class="stat-label">Connected</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Metrics Grid with Click-to-Chart -->
+        <!-- ✅ FIXED: Metric cards with correct IDs and data-field attributes -->
+        <div class="metrics-grid">
+            <!-- Actual Stock -->
+            <div class="metric-card chart-enabled" data-field="actualStock" data-title="Actual Stock Trend">
+                <div class="metric-icon">📦</div>
+                <div class="metric-title">Actual Stock</div>
+                <div id="actualStock" class="metric-value">--</div>
+                <div class="metric-unit">pieces</div>
+                <div class="status-indicator">
+                    <div id="stockDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Production Length -->
+            <div class="metric-card chart-enabled" data-field="productionLength"
+                data-title="Production Length Analysis">
+                <div class="metric-icon">📏</div>
+                <div class="metric-title">Production Length</div>
+                <div id="productionLength" class="metric-value">--</div>
+                <div class="metric-unit">meters</div>
+                <div class="status-indicator">
+                    <div id="productionDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Machine Running -->
+            <div class="metric-card chart-enabled" data-field="machineRunning" data-title="Machine Status History">
+                <div class="metric-icon">🏭</div>
+                <div class="metric-title">Machine Running</div>
+                <div id="machineRunningStatus" class="metric-value machine-status-unknown">--</div>
+                <div class="metric-unit">status</div>
+                <div class="status-indicator">
+                    <div id="machineRunningDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Feed Left -->
+            <div class="metric-card chart-enabled" data-field="feedL" data-title="Left Feed Analysis">
+                <div class="metric-icon">⬅️</div>
+                <div class="metric-title">Feed Left</div>
+                <div id="feedL" class="metric-value">--</div>
+                <div class="metric-unit">mm</div>
+                <div class="status-indicator">
+                    <div id="feedLDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Feed Right -->
+            <div class="metric-card chart-enabled" data-field="feedR" data-title="Right Feed Analysis">
+                <div class="metric-icon">➡️</div>
+                <div class="metric-title">Feed Right</div>
+                <div id="feedR" class="metric-value">--</div>
+                <div class="metric-unit">mm</div>
+                <div class="status-indicator">
+                    <div id="feedRDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Input OD -->
+            <div class="metric-card chart-enabled" data-field="inputOd" data-title="Input OD Analysis">
+                <div class="metric-icon">⭕</div>
+                <div class="metric-title">Input OD</div>
+                <div id="inputOd" class="metric-value">--</div>
+                <div class="metric-unit">mm</div>
+                <div class="status-indicator">
+                    <div id="inputOdDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Output OD -->
+            <div class="metric-card chart-enabled" data-field="outputOd" data-title="Output OD Analysis">
+                <div class="metric-icon">⭕</div>
+                <div class="metric-title">Output OD</div>
+                <div id="outputOd" class="metric-value">--</div>
+                <div class="metric-unit">mm</div>
+                <div class="status-indicator">
+                    <div id="outputOdDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Input Thickness -->
+            <div class="metric-card chart-enabled" data-field="inputThickness" data-title="Input Thickness Analysis">
+                <div class="metric-icon">📐</div>
+                <div class="metric-title">Input Thickness</div>
+                <div id="inputThickness" class="metric-value">--</div>
+                <div class="metric-unit">mm</div>
+                <div class="status-indicator">
+                    <div id="inputThicknessDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+
+            <!-- Output Thickness -->
+            <div class="metric-card chart-enabled" data-field="outputThickness" data-title="Output Thickness Analysis">
+                <div class="metric-icon">📐</div>
+                <div class="metric-title">Output Thickness</div>
+                <div id="outputThickness" class="metric-value">--</div>
+                <div class="metric-unit">mm</div>
+                <div class="status-indicator">
+                    <div id="outputThicknessDot" class="status-dot"></div>
+                    <span class="status-text">Click for chart</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ✅ ADD: Professional Chart Modal -->
+    <div id="chartModal" class="chart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-section">
+                    <h3 id="chartTitle">Historical Analysis</h3>
+                    <div class="chart-controls">
+                        <select id="chartType" onchange="changeChartType()">
+                            <option value="line">Line Chart</option>
+                            <option value="area">Area Chart</option>
+                            <option value="column">Column Chart</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="time-filter-section">
+                    <div class="quick-filters">
+                        <button class="filter-btn active" onclick="setTimeRange('1h')">1H</button>
+                        <button class="filter-btn" onclick="setTimeRange('6h')">6H</button>
+                        <button class="filter-btn" onclick="setTimeRange('24h')">24H</button>
+                        <button class="filter-btn" onclick="setTimeRange('7d')">7D</button>
+                        <button class="filter-btn" onclick="setTimeRange('30d')">30D</button>
+                    </div>
+                    <div class="custom-range">
+                        <input type="datetime-local" id="startTime" class="time-input">
+                        <span>to</span>
+                        <input type="datetime-local" id="endTime" class="time-input">
+                        <button class="apply-btn" onclick="applyCustomRange()">Apply</button>
+                    </div>
+                </div>
+
+                <span class="close" onclick="closeChart()">&times;</span>
+            </div>
+
+            <!-- Chart Container -->
+            <div class="chart-container">
+                <div id="professionalChart"></div>
+            </div>
+
+            <!-- Chart Statistics -->
+            <div class="chart-stats">
+                <div class="stat-group">
+                    <div class="stat-item">
+                        <span class="stat-label">Average:</span>
+                        <span id="avgValue" class="stat-value">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Maximum:</span>
+                        <span id="maxValue" class="stat-value">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Minimum:</span>
+                        <span id="minValue" class="stat-value">--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Data Points:</span>
+                        <span id="dataPoints" class="stat-value">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts (make sure these are in the right order) -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.min.js"></script>
+    <script src="./js/frontend.js"></script>
+    <script src="./js/professional-charts.js"></script>
+
+</body>
+
+</html>
