@@ -7,11 +7,11 @@ const path = require("path");
 const http = require("http");
 
 
-console.log("🚀 Starting IoT Factory Server...");
-console.log("📂 Project directory:", __dirname);
-console.log("🔑 Environment check:");
-console.log("   MONGODB_URI:", process.env.MONGODB_URI ? "✅ Found" : "❌ Missing");
-console.log("   MQTT_BROKER:", process.env.MQTT_BROKER ? "✅ Found" : "❌ Missing");
+// console.log("🚀 Starting IoT Factory Server...");
+// console.log("📂 Project directory:", __dirname);
+// console.log("🔑 Environment check:");
+// console.log("   MONGODB_URI:", process.env.MONGODB_URI ? "✅ Found" : "❌ Missing");
+// console.log("   MQTT_BROKER:", process.env.MQTT_BROKER ? "✅ Found" : "❌ Missing");
 
 const app = express();
 

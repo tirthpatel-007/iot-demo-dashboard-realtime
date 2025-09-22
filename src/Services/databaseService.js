@@ -246,27 +246,27 @@ async function addHistoricalData(field, value) {
 // }
 
 async function getHistoricalData(dbFieldName, startTime = null, endTime = null, limit = 1000) {
-    console.log(`🔍 getHistoricalData function called with:`);
-    console.log(`   - dbFieldName: "${dbFieldName}"`);
-    console.log(`   - startTime: ${startTime}`);
-    console.log(`   - endTime: ${endTime}`);
-    console.log(`   - limit: ${limit}`);
+    // console.log(`🔍 getHistoricalData function called with:`);
+    // console.log(`   - dbFieldName: "${dbFieldName}"`);
+    // console.log(`   - startTime: ${startTime}`);
+    // console.log(`   - endTime: ${endTime}`);
+    // console.log(`   - limit: ${limit}`);
     
     try {
         // Check database connection
-        console.log(`🔗 Checking database connection...`);
-        console.log(`   - isConnected(): ${isConnected()}`);
+        // console.log(`🔗 Checking database connection...`);
+        // console.log(`   - isConnected(): ${isConnected()}`);
         
         if (!isConnected()) {
             console.log("⚠️ Database not connected, returning empty array");
             return [];
         }
 
-        console.log(`📂 Getting database instance...`);
+        // console.log(`📂 Getting database instance...`);
         const db = getDB();
-        console.log(`   - Database name: ${db.databaseName}`);
+        // console.log(`   - Database name: ${db.databaseName}`);
         
-        console.log(`📊 Getting historical_data collection...`);
+        // console.log(`📊 Getting historical_data collection...`);
         const collection = db.collection('historical_data');
         
         // Build query

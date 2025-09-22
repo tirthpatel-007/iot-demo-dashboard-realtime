@@ -1,6 +1,6 @@
 // src/services/mqttService.js
 const { client, topic } = require("../config/mqtt");
-const { supabase } = require("../config/database");
+// const { supabase } = require("../config/database");
 const { 
     getCurrentMachineData,
     setCurrentMachineData,
